@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breast Cancer Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e6f2ff; /* light sky blue */
+            margin: 0;
+            padding: 0;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #004d99;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        form {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        fieldset {
+            border: 2px solid #80bfff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        legend {
+            font-weight: bold;
+            color: #004d99;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px 40px; /* spacing between inputs */
+        }
+        label {
+            font-weight: bold;
+            color: #333;
+        }
+        input {
+            padding: 8px;
+            width: 100%;
+            border: 1px solid #80bfff;
+            border-radius: 5px;
+            outline: none;
+        }
+        input:focus {
+            border-color: #004d99;
+            box-shadow: 0 0 5px rgba(0,77,153,0.5);
+        }
+        select, button {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #80bfff;
+        }
+        button {
+            background-color: #004d99;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #003366;
+        }
+        .result {
+            text-align: center;
+            font-size: 1.2em;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #004d99;
+        }
+    </style>
+</head>
+<body>
+    <h1>Breast Cancer Prediction</h1>
+    <div class="container">
+        <form action="/predict" method="post">
+
+            <!-- Mean Features -->
+            <fieldset>
+                <legend>Mean Features</legend>
+                <div class="grid">
+                    <div><label>mean radius:</label><input type="number" step="0.01" name="mean radius" placeholder="6 - 28"></div>
+                    <div><label>mean texture:</label><input type="number" step="0.01" name="mean texture" placeholder="9 - 40"></div>
+                    <div><label>mean perimeter:</label><input type="number" step="0.01" name="mean perimeter" placeholder="43 - 190"></div>
+                    <div><label>mean area:</label><input type="number" step="0.01" name="mean area" placeholder="143 - 2500"></div>
+                    <div><label>mean smoothness:</label><input type="number" step="0.001" name="mean smoothness" placeholder="0.05 - 0.16"></div>
+                    <div><label>mean compactness:</label><input type="number" step="0.001" name="mean compactness" placeholder="0.02 - 0.35"></div>
+                    <div><label>mean concavity:</label><input type="number" step="0.001" name="mean concavity" placeholder="0 - 0.43"></div>
+                    <div><label>mean concave points:</label><input type="number" step="0.001" name="mean concave points" placeholder="0 - 0.20"></div>
+                    <div><label>mean symmetry:</label><input type="number" step="0.001" name="mean symmetry" placeholder="0.11 - 0.30"></div>
+                    <div><label>mean fractal dimension:</label><input type="number" step="0.001" name="mean fractal dimension" placeholder="0.05 - 0.10"></div>
+                </div>
+            </fieldset>
+
+            <!-- Standard Error Features -->
+            <fieldset>
+                <legend>Standard Error Features</legend>
+                <div class="grid">
+                    <div><label>radius error:</label><input type="number" step="0.001" name="radius error" placeholder="0.11 - 2.87"></div>
+                    <div><label>texture error:</label><input type="number" step="0.01" name="texture error" placeholder="0.36 - 4.88"></div>
+                    <div><label>perimeter error:</label><input type="number" step="0.01" name="perimeter error" placeholder="0.76 - 21.98"></div>
+                    <div><label>area error:</label><input type="number" step="0.01" name="area error" placeholder="6.8 - 542.2"></div>
+                    <div><label>smoothness error:</label><input type="number" step="0.001" name="smoothness error" placeholder="0.001 - 0.031"></div>
+                    <div><label>compactness error:</label><input type="number" step="0.001" name="compactness error" placeholder="0.002 - 0.135"></div>
+                    <div><label>concavity error:</label><input type="number" step="0.001" name="concavity error" placeholder="0.000 - 0.396"></div>
+                    <div><label>concave points error:</label><input type="number" step="0.001" name="concave points error" placeholder="0.000 - 0.053"></div>
+                    <div><label>symmetry error:</label><input type="number" step="0.001" name="symmetry error" placeholder="0.007 - 0.079"></div>
+                    <div><label>fractal dimension error:</label><input type="number" step="0.001" name="fractal dimension error" placeholder="0.001 - 0.030"></div>
+                </div>
+            </fieldset>
+
+            <!-- Worst Features -->
+            <fieldset>
+                <legend>Worst Features</legend>
+                <div class="grid">
+                    <div><label>worst radius:</label><input type="number" step="0.01" name="worst radius" placeholder="7.9 - 36.0"></div>
+                    <div><label>worst texture:</label><input type="number" step="0.01" name="worst texture" placeholder="12.0 - 49.5"></div>
+                    <div><label>worst perimeter:</label><input type="number" step="0.01" name="worst perimeter" placeholder="50.4 - 251.2"></div>
+                    <div><label>worst area:</label><input type="number" step="0.01" name="worst area" placeholder="185.2 - 4254.0"></div>
+                    <div><label>worst smoothness:</label><input type="number" step="0.001" name="worst smoothness" placeholder="0.07 - 0.22"></div>
+                    <div><label>worst compactness:</label><input type="number" step="0.001" name="worst compactness" placeholder="0.03 - 1.06"></div>
+                    <div><label>worst concavity:</label><input type="number" step="0.001" name="worst concavity" placeholder="0.02 - 1.25"></div>
+                    <div><label>worst concave points:</label><input type="number" step="0.001" name="worst concave points" placeholder="0.01 - 0.29"></div>
+                    <div><label>worst symmetry:</label><input type="number" step="0.001" name="worst symmetry" placeholder="0.16 - 0.42"></div>
+                    <div><label>worst fractal dimension:</label><input type="number" step="0.001" name="worst fractal dimension" placeholder="0.05 - 0.21"></div>
+                </div>
+            </fieldset>
+
+            <!-- Model Selection -->
+            <label for="model_choice"><strong>Select Model:</strong></label>
+            <select name="model_choice" required>
+                <option value="logistic">Logistic Regression</option>
+                <option value="knn">KNN Classifier</option>
+            </select>
+
+            <!-- Submit -->
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            Prediction: {{ prediction }}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
